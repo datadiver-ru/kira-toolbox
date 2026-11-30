@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phish Hunt · Кира</title>
+<meta name="description" content="Новогодняя мини-игра Киры: найди фишинговые письма. Kira's holiday mini-game: spot the phishing e-mails.">
+<style>
+:root{--bg:#0f1318;--card:#171c23;--line:#2a313b;--text:#e9ecf0;--muted:#98a2ae;--ruby:#e23b63;--ok:#43c59e;--opal:#5fd3c6;--warn:#f2b84b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d2530 0%,var(--bg) 60%)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-weight:300;font-size:28px;letter-spacing:.04em}
+h1 b{color:var(--opal);font-weight:500}
+.lang{display:flex;gap:6px}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:14px}
+.lang button[aria-pressed=true]{border-color:var(--opal);color:var(--text)}
+.sub{color:var(--muted);margin:6px 0 20px}
+.bar{display:flex;justify-content:space-between;color:var(--muted);font:14px "Cascadia Mono",Consolas,monospace;margin-bottom:10px}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--opal);transition:width .3s}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.mh div{display:flex;gap:8px;overflow-wrap:anywhere}
+.mh span{color:var(--muted);min-width:64px}
+.mh .subj{font-weight:600;font-size:16px;margin-top:6px}
+.mb{padding:16px 18px;white-space:pre-line}
+.mb .link{color:#7fb6ff;text-decoration:underline;overflow-wrap:anywhere}
+.mb .att{display:inline-block;margin-top:10px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:14px Consolas,monospace}
+.hl{background:rgba(242,184,75,.18);outline:1px solid var(--warn);border-radius:4px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.act button,.next{font:inherit;font-weight:600;padding:14px;border-radius:12px;border:1px solid;cursor:pointer;background:transparent;color:var(--text)}
+.b-phish{border-color:var(--ruby)}.b-phish:hover{background:rgba(226,59,99,.12)}
+.b-ok{border-color:var(--ok)}.b-ok:hover{background:rgba(67,197,158,.12)}
+.res{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.res h2{margin:0 0 8px;font-size:18px}
+.res.good h2{color:var(--ok)}.res.bad h2{color:var(--ruby)}
+.res ul{margin:8px 0 0;padding-left:20px}
+.next{display:block;width:100%;margin-top:14px;border-color:var(--opal)}
+.end{text-align:center}
+.end .score{font-size:56px;font-weight:200;color:var(--opal);margin:8px 0}
+.tips{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-top:16px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+footer a{color:var(--muted)}
+@media (max-width:480px){.act{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🐾 Phish <b>Hunt</b></h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="ru" aria-pressed="true">RU</button>
+      <button data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <p class="sub" id="intro"></p>
+  <main id="app" aria-live="polite"></main>
+  <footer id="foot"></footer>
+</div>
+<script>
+// All senders, domains and companies below are invented for training. Links are not clickable.
+const T = {
+  ru: {
+    intro: "Под Новый год мошенники пишут чаще всех. Кира разложила на столе 8 писем: какие из них фишинг?",
+    q: "Письмо", score: "Счёт", from: "От", to: "Кому", subj: "Тема",
+    phish: "🎣 Фишинг", ok: "✅ Настоящее", next: "Дальше", again: "Сыграть ещё",
+    right: "Верно!", wrong: "Мимо…", wasPhish: "Это фишинг. На что смотреть:", wasOk: "Это настоящее письмо. Почему:",
+    endTitle: "Итог Киры", of: "из",
+    grade: s => s === 8 ? "Безупречно! Тебя не поймать 🐾" : s >= 6 ? "Очень хорошо. Пара писем почти обманула, перечитай подсказки." : "Мошенники сегодня бы порадовались. Сыграй ещё раз: это тренируется.",
+    tipsTitle: "5 правил Киры",
+    tips: ["Смотри на адрес отправителя целиком, а не на имя.", "Срочность, угрозы и «только сегодня» — главный признак.", "Банк и сервисы не просят коды из СМС и пароли.", "Не переходи по ссылке: открой сайт или приложение сам.", "Странную просьбу «от начальника» или родных перепроверь звонком."],
+    foot: 'Мини-игра Киры · Data Diver. Все письма, адреса и компании выдуманы. <a href="https://t.me/datadiver_ru">t.me/datadiver_ru</a>'
+  },
+  en: {
+    intro: "Scammers are busiest before the holidays. Kira laid out 8 e-mails on her desk: which ones are phishing?",
+    q: "E-mail", score: "Score", from: "From", to: "To", subj: "Subject",
+    phish: "🎣 Phishing", ok: "✅ Legit", next: "Next", again: "Play again",
+    right: "Correct!", wrong: "Missed…", wasPhish: "This is phishing. What to look at:", wasOk: "This one is legit. Why:",
+    endTitle: "Kira's verdict", of: "of",
+    grade: s => s === 8 ? "Flawless! Nobody can hook you 🐾" : s >= 6 ? "Very good. A couple almost fooled you, re-read the hints." : "Scammers would be happy today. Play again: this is a skill you can train.",
+    tipsTitle: "Kira's 5 rules",
+    tips: ["Read the whole sender address, not just the name.", "Urgency, threats and \"today only\" are the main red flag.", "Banks and services never ask for SMS codes or passwords.", "Don't follow the link: open the site or app yourself.", "Double-check odd requests \"from the boss\" or family by phone."],
+    foot: 'A mini-game by Kira · Data Diver. All e-mails, addresses and companies are made up. <a href="https://www.linkedin.com/in/datadiverru/">LinkedIn</a>'
+  }
+};
+
+// [phish?, {ru:{...}, en:{...}}]; text in [[...]] is highlighted after the answer
+const MAILS = [
+  [true, {
+    ru: {from: "Доставка Посылок <info@posylka-dostavka24.ru>", subj: "Посылка задержана на складе. Оплатите 49 ₽", body: "Здравствуйте!\nВаш подарок не может быть доставлен из‑за [[неоплаченного сбора 49 ₽]]. [[Если не оплатить в течение 24 часов]], посылка вернётся отправителю.\n\nОплатить: [[posylka-dostavka24.ru/pay]]",
+      why: ["Адрес отправителя — не сайт службы доставки, которой вы пользуетесь.", "Маленькая сумма нужна, чтобы вы ввели данные карты.", "Срок «24 часа» давит и мешает подумать.", "Вы не ждали посылку от этой службы? Проверьте трек‑номер в приложении магазина."]},
+    en: {from: "Parcel Delivery <info@parcel-delivery24.help>", subj: "Your parcel is on hold. Pay $1.99", body: "Hello!\nYour gift cannot be delivered due to an [[unpaid fee of $1.99]]. [[If not paid within 24 hours]], the parcel will be returned.\n\nPay here: [[parcel-delivery24.help/pay]]",
+      why: ["The sender is not the courier you actually use.", "A tiny amount is bait to get your card details.", "The 24-hour deadline is pressure.", "Not expecting this parcel? Check tracking in the shop's own app."]}
+  }],
+  [false, {
+    ru: {from: "Лавка Подарков <orders@lavka-podarkov.example>", subj: "Заказ №58213 передан в доставку", body: "Спасибо за заказ!\nСвечи «Ёлка» × 2 — 1 190 ₽, оплачено 27.12.\nДоставка ожидается 29.12. Статус можно посмотреть в личном кабинете на сайте или в приложении.\n\nЕсли заказ делали не вы, просто напишите в поддержку через приложение.",
+      why: ["Вы действительно делали этот заказ, номер и сумма совпадают.", "Нет ссылки «войти и подтвердить», нет просьбы ввести карту или пароль.", "Предлагают проверить статус самостоятельно в кабинете."]},
+    en: {from: "Gift Corner <orders@giftcorner.example>", subj: "Order #58213 has shipped", body: "Thanks for your order!\nPine candles × 2 — $24.00, paid on Dec 27.\nExpected delivery: Dec 29. You can check the status in your account on the website or in the app.\n\nIf you didn't place this order, contact support through the app.",
+      why: ["You really placed this order; number and amount match.", "No \"log in to confirm\" link, no request for card or password.", "It tells you to check the status yourself."]}
+  }],
+  [true, {
+    ru: {from: "Служба безопасности СнегоБанка <security@snegobank-online.help>", subj: "⚠️ Подозрительный перевод 38 500 ₽", body: "Уважаемый клиент!\nМы заблокировали перевод 38 500 ₽. Если это были не вы, [[срочно подтвердите личность]] по ссылке и [[введите код из СМС]]:\n\n[[snegobank-online.help/verify]]\n\nИначе [[счёт будет заморожен]].",
+      why: ["Домен .help и лишнее слово в адресе — не настоящий сайт банка.", "Банк никогда не просит код из СМС: этим кодом у вас и украдут деньги.", "Страх («счёт заморозят») — классический приём.", "Правильно: закрыть письмо и позвонить по номеру с обратной стороны карты."]},
+    en: {from: "SnowBank Security <security@snowbank-online.help>", subj: "⚠️ Suspicious transfer of $420", body: "Dear customer,\nWe blocked a transfer of $420. If it wasn't you, [[verify your identity urgently]] and [[enter the SMS code]]:\n\n[[snowbank-online.help/verify]]\n\nOtherwise [[your account will be frozen]].",
+      why: ["A .help domain with an extra word is not the bank's site.", "Banks never ask for SMS codes: that code is how money gets stolen.", "Fear (\"account frozen\") is a classic trick.", "Right move: close it and call the number on the back of your card."]}
+  }],
+  [false, {
+    ru: {from: "Анна Петрова <a.petrova@vasha-kompaniya.ru>", subj: "Корпоратив 26.12 — кто идёт?", body: "Коллеги, привет!\nСобираемся 26.12 в 19:00 в кафе на первом этаже нашего офиса. Отметьтесь, пожалуйста, в общей таблице в рабочем чате до пятницы, чтобы заказать столы.\n\nАня, отдел кадров",
+      why: ["Адрес на домене вашей компании, человек знакомый.", "Никаких ссылок, вложений и денег.", "Просьба обычная и проверяемая: таблица в рабочем чате, который вы и так знаете."]},
+    en: {from: "Anna Peters <a.peters@your-company.example>", subj: "Holiday party on Dec 26 — who's in?", body: "Hi all!\nWe're meeting on Dec 26 at 7 pm in the café on our office's ground floor. Please add your name to the shared sheet in our work chat by Friday so we can book tables.\n\nAnna, HR",
+      why: ["The address is on your company domain and you know her.", "No links, attachments or money.", "The request is ordinary and checkable in the chat you already use."]}
+  }],
+  [true, {
+    ru: {from: "Новогодний розыгрыш <prize@novogodniy-podarok.top>", subj: "🎁 Поздравляем! Вы выиграли смартфон", body: "Вы стали 1 000 000‑м посетителем!\n[[Чтобы забрать приз, оплатите только доставку — 299 ₽]].\n[[Предложение действует 15 минут]].\n\nЗабрать подарок: [[novogodniy-podarok.top/win]]",
+      why: ["Вы ни в чём не участвовали, а приз уже ваш.", "«Оплатите только доставку» — способ получить данные карты.", "Таймер на 15 минут давит.", "Домен .top и никакого известного организатора."]},
+    en: {from: "Holiday Giveaway <prize@holiday-gift.top>", subj: "🎁 Congratulations! You won a smartphone", body: "You are our 1,000,000th visitor!\n[[To claim it, just pay shipping — $4.99]].\n[[Offer expires in 15 minutes]].\n\nClaim now: [[holiday-gift.top/win]]",
+      why: ["You never entered, yet you \"won\".", "\"Just pay shipping\" is a card-harvesting trick.", "A 15-minute timer is pressure.", "A .top domain and no known organiser."]}
+  }],
+  [true, {
+    ru: {from: "Игорь Сергеевич (директор) <director_igor.s@gmail.com>", subj: "Срочно, нужна помощь", body: "Ты на месте? Я на совещании, не могу говорить.\nНужно [[срочно купить 5 подарочных карт по 5 000 ₽]] для партнёров и [[прислать мне коды]]. [[Никому пока не говори]], это сюрприз. Деньги верну сегодня.",
+      why: ["Начальник пишет с личной почты, а не с рабочей.", "Подарочные карты и коды — любимый способ мошенников: деньги не вернуть.", "«Никому не говори» нужно, чтобы вы не проверили.", "Правильно: позвонить начальнику по известному номеру."]},
+    en: {from: "Mike (CEO) <ceo_mike.r@gmail.com>", subj: "Urgent, need a favour", body: "Are you at your desk? I'm in a meeting and can't talk.\nI need you to [[buy 5 gift cards at $100 each]] for partners and [[send me the codes]]. [[Keep it quiet for now]], it's a surprise. I'll pay you back today.",
+      why: ["The boss writes from a personal Gmail, not work e-mail.", "Gift cards and codes are a scammer favourite: money is gone for good.", "\"Keep it quiet\" stops you from checking.", "Right move: call your boss on a known number."]}
+  }],
+  [false, {
+    ru: {from: "Почтовый сервис <no-reply@mail.example.ru>", subj: "Новый вход в ваш аккаунт", body: "Выполнен вход в аккаунт: Windows, Москва, 30 декабря, 21:14.\nЕсли это вы, ничего делать не нужно.\nЕсли нет, откройте приложение или сайт сами, смените пароль и завершите чужие сеансы в настройках безопасности.",
+      why: ["Письмо только сообщает, ничего не требует и не торопит.", "Нет ссылки для входа: предлагают открыть сервис самостоятельно.", "Такие уведомления полезны, их стоит оставить включёнными."]},
+    en: {from: "Mail service <no-reply@mail.example.com>", subj: "New sign-in to your account", body: "Your account was signed in: Windows, London, Dec 30, 9:14 pm.\nIf this was you, no action is needed.\nIf not, open the app or website yourself, change your password and end other sessions in security settings.",
+      why: ["It only informs; it doesn't demand or rush you.", "No sign-in link: it tells you to open the service yourself.", "Alerts like this are useful; keep them on."]}
+  }],
+  [true, {
+    ru: {from: "Налоговая служба <uvedomlenie@nalog-gov.ru.com>", subj: "Требование об уплате задолженности", body: "У вас обнаружена [[задолженность 12 380 ₽]]. Акт сверки во вложении. [[При неуплате до 31.12 будет наложен арест на счета]].",
+      att: "[[Акт_сверки_декабрь.pdf.exe]]",
+      why: ["Адрес заканчивается на .ru.com — это не государственный домен.", "Вложение .pdf.exe — программа, которая притворяется документом.", "Угроза ареста и новогодний срок — давление.", "Настоящие уведомления смотрите в личном кабинете налоговой, зайдя туда самостоятельно."]},
+    en: {from: "Tax Office <notice@tax-gov.us.com>", subj: "Notice of unpaid tax", body: "You have an [[outstanding balance of $356]]. Statement attached. [[If unpaid by Dec 31, your accounts will be frozen]].",
+      att: "[[Statement_December.pdf.exe]]",
+      why: ["The address ends in .us.com, not a government domain.", "A .pdf.exe attachment is a program pretending to be a document.", "Threats and a holiday deadline are pressure.", "Check real notices by logging in to the tax site yourself."]}
+  }]
+];
+
+let lang = "ru", i = 0, score = 0, answered = false;
+const app = document.getElementById("app");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mark = (s, on) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, x) => on ? `<span class="hl">${x}</span>` : x);
+const linky = (s, on) => mark(s, on).replace(/((?:<span class="hl">)?[a-z0-9-]+\.(?:ru|help|top|com|example)(?:\.[a-z]+)?\/[a-z]+(?:<\/span>)?)/g, '<span class="link">$1</span>');
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("foot").innerHTML = t.foot;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  if (i >= MAILS.length) return renderEnd();
+  const [isPhish, m] = MAILS[i], d = m[lang];
+  app.innerHTML = `
+    <div class="bar"><span>${t.q} ${i + 1}/${MAILS.length}</span><span>${t.score}: ${score}</span></div>
+    <div class="prog"><i style="width:${(i / MAILS.length) * 100}%"></i></div>
+    <article class="mail">
+      <div class="mh">
+        <div><span>${t.from}:</span><b>${esc(d.from)}</b></div>
+        <div class="subj">${esc(d.subj)}</div>
+      </div>
+      <div class="mb">${linky(d.body, answered)}${d.att ? `<div class="att">📎 ${mark(d.att, answered)}</div>` : ""}</div>
+    </article>
+    <div id="slot"></div>`;
+  const slot = document.getElementById("slot");
+  if (!answered) {
+    slot.innerHTML = `<div class="act"><button class="b-phish" data-a="1">${t.phish}</button><button class="b-ok" data-a="0">${t.ok}</button></div>`;
+    slot.querySelectorAll("button").forEach(b => b.onclick = () => answer(b.dataset.a === "1"));
+  } else {
+    const good = answered.good;
+    slot.innerHTML = `<section class="res ${good ? "good" : "bad"}"><h2>${good ? t.right : t.wrong}</h2>
+      <div>${isPhish ? t.wasPhish : t.wasOk}</div><ul>${d.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul></section>
+      <button class="next">${t.next} →</button>`;
+    slot.querySelector(".next").onclick = () => { i++; answered = false; render(); window.scrollTo({top: 0, behavior: "smooth"}); };
+    slot.querySelector(".next").focus();
+  }
+}
+function answer(saidPhish) {
+  const good = saidPhish === MAILS[i][0];
+  if (good) score++;
+  answered = {good};
+  render();
+}
+function renderEnd() {
+  const t = T[lang];
+  app.innerHTML = `<section class="end"><h2>${t.endTitle}</h2>
+    <div class="score">${score} ${t.of} ${MAILS.length}</div><p>${t.grade(score)}</p>
+    <div class="tips"><b>${t.tipsTitle}</b><ol>${t.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <button class="next">${t.again}</button></section>`;
+  app.querySelector(".next").onclick = () => { i = 0; score = 0; answered = false; render(); };
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
+if (/^en/i.test(navigator.language) && !/^ru/i.test(navigator.language)) lang = "en";
+if (location.hash === "#en") lang = "en"; else if (location.hash === "#ru") lang = "ru";
+render();
+</script>
+</body>
+</html>
