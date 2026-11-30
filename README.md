@@ -10,6 +10,7 @@
 | [pwned-check](pwned-check/) | проверяет пароль по утечкам, не отправляя его / checks a password against leaks without sending it | Python 3.8+, интернет |
 | [autorun-audit](autorun-audit/) | показывает автозапуск Windows и неподписанные программы / lists Windows autoruns and unsigned programs | PowerShell |
 | [phish-hunt](games/phish-hunt/) | новогодняя мини-игра «Найди фишинг» / holiday mini-game "spot the phishing" | браузер / browser |
+| [team-check](games/team-check/) | командная тренировка по безопасности для Telegram и браузера: 15 рабочих ситуаций (5 сложных), таблица команды и её слабое место / team security drill for Telegram and the browser: 15 work situations (5 hard), a team table and its weak spot | Telegram или браузер / Telegram or browser |
 
 ## Правила ящика / House rules
 
