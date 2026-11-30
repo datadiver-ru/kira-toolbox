@@ -79,6 +79,11 @@ footer a{color:var(--muted)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 .endart{width:132px;height:132px;margin:0 auto 8px;border-radius:50%}
 .prog.hot i{background:var(--warn)}
+textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+table.rep td{vertical-align:top}
+table.rep .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.sbar{display:block;height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.sbar i{display:block;height:100%}
 .card.hot{border-color:rgba(242,184,75,.55)}
 .hardtag{color:var(--warn)}
 .hardintro{border:1px dashed var(--warn);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
@@ -118,7 +123,7 @@ const T = {
     joinText: (n, best) => `Уже прошли: ${n}. Лучший результат: ${best}`,
     team: "Название команды", teamPh: "Например: Отдел продаж", pack: "Сфера работы",
     logo: "Логотип команды (необязательно)", logoPh: "https://ваш-сайт/logo.png",
-    logoHint: "Ссылка на картинку на сайте компании. Картинка не загружается к нам, браузер берёт её прямо с сайта.",
+    logoHint: "Ссылка на картинку на сайте компании. Картинка не загружается к нам, браузер берёт её прямо с сайта. Она загрузится у всех, кто откроет ссылку команды, так что сайт компании увидит эти заходы.",
     role: "Ваша роль", staff: "Сотрудник", staffS: "письма, коллеги, клиенты", boss: "Руководство", bossS: "платежи, партнёры, юристы",
     name: "Как вас показать в таблице", namePh: "Имя или ник",
     start: "Начать", bad: "🚩 Подозрительно", good: "✅ Всё нормально", next: "Дальше",
@@ -134,7 +139,16 @@ const T = {
     foot: 'Все ситуации, компании и адреса выдуманы. <a href="https://github.com/datadiver-ru/kira-toolbox/tree/main/games/team-check">Открытый код</a>',
     hard: "🔥 Сложный уровень", hardIntro: "Разминка пройдена. Дальше 5 ситуаций посложнее: без кривых адресов и криков «срочно».", hardScore: (k, n) => `🔥 Сложный уровень: ${k} из ${n}`,
     kinds: {mail: "Письмо", sms: "SMS", chat: "Мессенджер", push: "Уведомление", call: "Звонок", phys: "В офисе"},
-    roleShort: {s: "сотр.", b: "рук."}
+    roleShort: {s: "сотр.", b: "рук."},
+    stats: "📊 Разбор для руководителя", peek: "📊 Только посмотреть разбор команды", statsTitle: "Разбор команды",
+    statsSub: (n, s, b) => `Прошли ${n}: сотрудники ${s}, руководство ${b}`, avg: "Средний результат",
+    worst: "Чаще всего ошибаются", all: "Все ситуации, худшие сверху", attack: "атака", legit: "норма", hardTag: "сложная",
+    staffP: "сотр.", bossP: "рук.", nobody: "Пока никто не прошёл тренировку.",
+    ethic: "Здесь только проценты по команде, без имён. Это тренировка, а не экзамен.",
+    csv: "⬇️ Скачать CSV", tsv: "Скопировать для Excel", tsvOk: "Таблица скопирована, вставьте в Excel",
+    merge: "Объединить с другими ссылками", mergeHint: "Если ссылку передавали в разных чатах, вставьте сюда другие ссылки команды, по одной в строке. Мы ничего не сохраняем: объединение живёт только на этом экране.",
+    mergeBtn: "Объединить", merged: (k, n) => `Объединено ссылок: ${k}. Всего человек: ${n}.`, mergeBad: k => `Не подошли ссылок: ${k} (битая ссылка или другая сфера).`,
+    back: "← Назад", csvHead: ["Ситуация", "Тип", "Атака", "Сложная", "Сотрудники верно", "Сотрудники всего", "Руководство верно", "Руководство всего", "Верно, %"], yes: "да", no: "нет"
   },
   en: {
     newTitle: "Team security drill",
@@ -144,7 +158,7 @@ const T = {
     joinText: (n, best) => `Already played: ${n}. Best score: ${best}`,
     team: "Team name", teamPh: "e.g. Claims team", pack: "Line of work",
     logo: "Team logo (optional)", logoPh: "https://your-site/logo.png",
-    logoHint: "A link to an image on your company site. Nothing is uploaded to us; the browser loads it straight from your site.",
+    logoHint: "A link to an image on your company site. Nothing is uploaded to us; the browser loads it straight from your site. It loads for everyone who opens the team link, so your site will see those visits.",
     role: "Your role", staff: "Staff", staffS: "e-mail, colleagues, clients", boss: "Leadership", bossS: "payments, partners, lawyers",
     name: "Your name on the board", namePh: "Name or nickname",
     start: "Start", bad: "🚩 Suspicious", good: "✅ Looks fine", next: "Next",
@@ -160,12 +174,21 @@ const T = {
     foot: 'All situations, companies and addresses are made up. <a href="https://github.com/datadiver-ru/kira-toolbox/tree/main/games/team-check">Open source</a>',
     hard: "🔥 Hard level", hardIntro: "Warm-up done. Next come 5 harder situations: no odd addresses, no shouting \"urgent\".", hardScore: (k, n) => `🔥 Hard level: ${k} of ${n}`,
     kinds: {mail: "E-mail", sms: "SMS", chat: "Messenger", push: "Notification", call: "Phone call", phys: "At the office"},
-    roleShort: {s: "staff", b: "lead"}
+    roleShort: {s: "staff", b: "lead"},
+    stats: "📊 Team report for managers", peek: "📊 Just view the team report", statsTitle: "Team report",
+    statsSub: (n, s, b) => `${n} played: staff ${s}, leadership ${b}`, avg: "Average score",
+    worst: "Most missed", all: "All situations, worst first", attack: "attack", legit: "fine", hardTag: "hard",
+    staffP: "staff", bossP: "lead", nobody: "Nobody has played yet.",
+    ethic: "Team percentages only, no names. It's a drill, not an exam.",
+    csv: "⬇️ Download CSV", tsv: "Copy for Excel", tsvOk: "Table copied, paste it into Excel",
+    merge: "Merge with other links", mergeHint: "If the link was passed around in different chats, paste the other team links here, one per line. Nothing is stored: the merge lives only on this screen.",
+    mergeBtn: "Merge", merged: (k, n) => `Links merged: ${k}. People in total: ${n}.`, mergeBad: k => `Links that didn't fit: ${k} (broken link or another line of work).`,
+    back: "← Back", csvHead: ["Situation", "Type", "Attack", "Hard", "Staff correct", "Staff total", "Leadership correct", "Leadership total", "Correct, %"], yes: "yes", no: "no"
   }
 };
 
 // ---------- state ----------
-let lang = "ru", board = null, me = "", role = "s", order = [], i = 0, mask = 0, answered = null, t0 = 0, tg = null;
+let view = null, extra = [], lang = "ru", board = null, me = "", role = "s", order = [], i = 0, mask = 0, answered = null, t0 = 0, tg = null;
 const app = document.getElementById("app");
 const getTg = () => (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? window.Telegram.WebApp : null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -219,6 +242,7 @@ function render() {
   document.getElementById("foot").innerHTML = t.foot;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   showLogo();
+  if (view === "stats") return renderStats();
   if (!me) return renderStart();
   if (i < order.length) return renderQ();
   renderEnd();
@@ -248,8 +272,10 @@ function renderStart() {
       </div>
       <label for="me">${t.name}</label><input id="me" maxlength="20" placeholder="${t.namePh}" autocomplete="off">
       <button class="btn" id="go" disabled>${t.start}</button>
+      ${joining ? `<button class="btn ghost" id="peek">${t.peek}</button>` : ""}
       <p class="priv">${t.priv}</p>
     </section>`;
+  if (joining) app.querySelector("#peek").onclick = () => { view = "stats"; render(); window.scrollTo({top: 0}); };
   const $ = s => app.querySelector(s);
   const go = $("#go"), inMe = $("#me"), inTeam = $("#team"), inLogo = $("#logo-in");
   if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) inMe.value = clean(tg.initDataUnsafe.user.first_name);
@@ -348,13 +374,90 @@ function renderEnd() {
       ${board.p.length >= MAX_PLAYERS ? `<p class="priv">${t.full}</p>` : ""}
       <button class="btn" id="share">${t.share}</button>
       <button class="btn ghost" id="copy">${t.copy}</button>
+      <button class="btn ghost" id="stats">${t.stats}</button>
       <button class="btn ghost" id="again">${t.again}</button>
       <p class="priv">${t.priv}</p>
     </section>`;
   const url = link(board), text = t.shareText(board.team, me, score);
   app.querySelector("#share").onclick = () => share(url, text);
   app.querySelector("#copy").onclick = () => copy(url);
+  app.querySelector("#stats").onclick = () => { view = "stats"; render(); window.scrollTo({top: 0}); };
   app.querySelector("#again").onclick = () => { board.done = false; i = 0; mask = 0; answered = null; t0 = Date.now(); render(); };
+}
+
+// ---------- team report: percentages per situation, no names ----------
+function teamList() {
+  const by = new Map();
+  for (const p of [...board.p, ...extra]) {
+    const k = p.r + "|" + p.n.toLowerCase(), old = by.get(k);
+    if (!old || scoreOf(p) > scoreOf(old)) by.set(k, p);
+  }
+  return [...by.values()];
+}
+function reportRows(list) {
+  const P = pack(), ids = [...new Set([...P.ids.staff, ...P.ids.boss])];
+  return ids.map(id => {
+    const g = r => { const ps = list.filter(p => p.r === r && idsFor(r).includes(id)); return {ok: ps.filter(p => p.m >> id & 1).length, n: ps.length}; };
+    const s = g("s"), b = g("b"), n = s.n + b.n, ok = s.ok + b.ok;
+    const [isBad, kind, d] = P.all[id];
+    return {id, isBad, kind, d: d[lang], hard: P.ids.hard.includes(id), s, b, n, pct: n ? Math.round(ok * 100 / n) : null};
+  }).filter(r => r.n).sort((a, c) => a.pct - c.pct || c.n - a.n);
+}
+function renderStats() {
+  const t = T[lang], list = teamList(), rows = reportRows(list);
+  const ns = list.filter(p => p.r === "s").length, nb = list.length - ns;
+  const avg = list.length ? Math.round(list.reduce((a, p) => a + scoreOf(p) * 100 / TOTAL, 0) / list.length) : 0;
+  const pc = x => x.n ? `${Math.round(x.ok * 100 / x.n)}%` : "—";
+  const bar = v => `<span class="sbar"><i style="width:${v}%;background:${v < 50 ? "var(--ruby)" : v < 80 ? "var(--warn)" : "var(--ok)"}"></i></span>`;
+  app.innerHTML = `
+    <button class="btn ghost" id="back" style="margin-top:0;width:auto;display:inline-block;padding:8px 14px">${t.back}</button>
+    <section class="card hero pop">
+      <h2>${t.statsTitle} «${esc(board.team)}»</h2>
+      <p class="muted">${esc(pack().name[lang])} · ${esc(t.statsSub(list.length, ns, nb))}</p>
+      ${list.length ? `<div class="muted">${t.avg}</div><div class="big">${avg}%</div>` : `<p>${t.nobody}</p>`}
+      <p class="priv">${t.ethic}</p>
+    </section>
+    ${rows.length ? `
+    <section class="card" style="margin-top:14px">
+      <b>${t.worst}</b>
+      ${rows.slice(0, 3).map(r => `<div class="weak"><b>${r.pct}% · ${esc(r.d.short)}</b><p class="muted">${esc(r.d.why[r.d.why.length - 1])}</p></div>`).join("")}
+    </section>
+    <section class="card" style="margin-top:14px">
+      <b>${t.all}</b>
+      <table class="rep">${rows.map(r => `<tr><td>${esc(r.d.short)}<div class="sub">${t.kinds[r.kind]} · ${r.isBad ? t.attack : t.legit}${r.hard ? ` · 🔥 ${t.hardTag}` : ""} · ${t.staffP} ${pc(r.s)} · ${t.bossP} ${pc(r.b)}</div>${bar(r.pct)}</td><td class="s">${r.pct}%</td></tr>`).join("")}</table>
+      <button class="btn" id="csv">${t.csv}</button>
+      <button class="btn ghost" id="tsv">${t.tsv}</button>
+    </section>` : ""}
+    <section class="card" style="margin-top:14px">
+      <label for="more" style="margin-top:0">${t.merge}</label>
+      <textarea id="more" rows="3" placeholder="https://t.me/…?startapp=…"></textarea>
+      <div class="hint">${t.mergeHint}</div>
+      <button class="btn ghost" id="mergeBtn">${t.mergeBtn}</button>
+      <div class="hint" id="mergeMsg"></div>
+    </section>`;
+  const $ = s => app.querySelector(s);
+  $("#back").onclick = () => { view = null; render(); window.scrollTo({top: 0}); };
+  const cell = (v, sep) => { v = String(v); return sep === ";" ? (/[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v) : v.replace(/\t/g, " "); };
+  const table = sep => [t.csvHead, ...rows.map(r => [r.d.short, t.kinds[r.kind], r.isBad ? t.yes : t.no, r.hard ? t.yes : t.no, r.s.ok, r.s.n, r.b.ok, r.b.n, r.pct])]
+    .map(a => a.map(v => cell(v, sep)).join(sep)).join("\r\n");
+  if ($("#csv")) $("#csv").onclick = () => {
+    const url = URL.createObjectURL(new Blob(["﻿" + table(";")], {type: "text/csv;charset=utf-8"}));
+    const a = document.createElement("a"); a.href = url;
+    a.download = `team-check-${clean(board.team, 24).replace(/[^\p{L}\p{N}]+/gu, "-")}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  if ($("#tsv")) $("#tsv").onclick = async () => {
+    try { await navigator.clipboard.writeText(table("\t")); toast(t.tsvOk); } catch (e) { prompt(t.tsv, table("\t")); }
+  };
+  $("#mergeBtn").onclick = () => {
+    let ok = 0, bad = 0;
+    for (const line of $("#more").value.split(/\s+/).filter(Boolean)) {
+      const m = line.match(/(?:[#&?](?:b|startapp|tgWebAppStartParam)=)?([A-Za-z0-9_-]{8,})$/), b = m && decode(m[1]);
+      if (b && b.pack === board.pack) { extra.push(...b.p); ok++; } else bad++;
+    }
+    const msg = [ok ? t.merged(ok, teamList().length) : "", bad ? t.mergeBad(bad) : ""].filter(Boolean).join(" ");
+    renderStats(); app.querySelector("#mergeMsg").textContent = msg;
+  };
 }
 
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
