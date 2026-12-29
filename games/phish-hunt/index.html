@@ -71,7 +71,7 @@ const T = {
     endTitle: "Итог Киры", of: "из",
     grade: s => s === 8 ? "Безупречно! Тебя не поймать 🐾" : s >= 6 ? "Очень хорошо. Пара писем почти обманула, перечитай подсказки." : "Мошенники сегодня бы порадовались. Сыграй ещё раз: это тренируется.",
     tipsTitle: "5 правил Киры",
-    tips: ["Смотри на адрес отправителя целиком, а не на имя.", "Срочность, угрозы и «только сегодня» — главный признак.", "Банк и сервисы не просят коды из СМС и пароли.", "Не переходи по ссылке: открой сайт или приложение сам.", "Странную просьбу «от начальника» или родных перепроверь звонком."],
+    tips: ["Смотри на адрес отправителя целиком, а не на имя.", "Срочность, угрозы и «только сегодня» - главный признак.", "Банк и сервисы не просят коды из СМС и пароли.", "Не переходи по ссылке: открой сайт или приложение сам.", "Странную просьбу «от начальника» или родных перепроверь звонком."],
     foot: 'Мини-игра Киры · Data Diver. Все письма, адреса и компании выдуманы. <a href="https://t.me/datadiver_ru">t.me/datadiver_ru</a>'
   },
   en: {
@@ -91,37 +91,37 @@ const T = {
 const MAILS = [
   [true, {
     ru: {from: "Доставка Посылок <info@posylka-dostavka24.ru>", subj: "Посылка задержана на складе. Оплатите 49 ₽", body: "Здравствуйте!\nВаш подарок не может быть доставлен из‑за [[неоплаченного сбора 49 ₽]]. [[Если не оплатить в течение 24 часов]], посылка вернётся отправителю.\n\nОплатить: [[posylka-dostavka24.ru/pay]]",
-      why: ["Адрес отправителя — не сайт службы доставки, которой вы пользуетесь.", "Маленькая сумма нужна, чтобы вы ввели данные карты.", "Срок «24 часа» давит и мешает подумать.", "Вы не ждали посылку от этой службы? Проверьте трек‑номер в приложении магазина."]},
+      why: ["Адрес отправителя - не сайт службы доставки, которой вы пользуетесь.", "Маленькая сумма нужна, чтобы вы ввели данные карты.", "Срок «24 часа» давит и мешает подумать.", "Вы не ждали посылку от этой службы? Проверьте трек‑номер в приложении магазина."]},
     en: {from: "Parcel Delivery <info@parcel-delivery24.help>", subj: "Your parcel is on hold. Pay $1.99", body: "Hello!\nYour gift cannot be delivered due to an [[unpaid fee of $1.99]]. [[If not paid within 24 hours]], the parcel will be returned.\n\nPay here: [[parcel-delivery24.help/pay]]",
       why: ["The sender is not the courier you actually use.", "A tiny amount is bait to get your card details.", "The 24-hour deadline is pressure.", "Not expecting this parcel? Check tracking in the shop's own app."]}
   }],
   [false, {
-    ru: {from: "Лавка Подарков <orders@lavka-podarkov.example>", subj: "Заказ №58213 передан в доставку", body: "Спасибо за заказ!\nСвечи «Ёлка» × 2 — 1 190 ₽, оплачено 27.12.\nДоставка ожидается 29.12. Статус можно посмотреть в личном кабинете на сайте или в приложении.\n\nЕсли заказ делали не вы, просто напишите в поддержку через приложение.",
+    ru: {from: "Лавка Подарков <orders@lavka-podarkov.example>", subj: "Заказ №58213 передан в доставку", body: "Спасибо за заказ!\nСвечи «Ёлка» × 2 - 1 190 ₽, оплачено 27.12.\nДоставка ожидается 29.12. Статус можно посмотреть в личном кабинете на сайте или в приложении.\n\nЕсли заказ делали не вы, просто напишите в поддержку через приложение.",
       why: ["Вы действительно делали этот заказ, номер и сумма совпадают.", "Нет ссылки «войти и подтвердить», нет просьбы ввести карту или пароль.", "Предлагают проверить статус самостоятельно в кабинете."]},
-    en: {from: "Gift Corner <orders@giftcorner.example>", subj: "Order #58213 has shipped", body: "Thanks for your order!\nPine candles × 2 — $24.00, paid on Dec 27.\nExpected delivery: Dec 29. You can check the status in your account on the website or in the app.\n\nIf you didn't place this order, contact support through the app.",
+    en: {from: "Gift Corner <orders@giftcorner.example>", subj: "Order #58213 has shipped", body: "Thanks for your order!\nPine candles × 2 - $24.00, paid on Dec 27.\nExpected delivery: Dec 29. You can check the status in your account on the website or in the app.\n\nIf you didn't place this order, contact support through the app.",
       why: ["You really placed this order; number and amount match.", "No \"log in to confirm\" link, no request for card or password.", "It tells you to check the status yourself."]}
   }],
   [true, {
     ru: {from: "Служба безопасности СнегоБанка <security@snegobank-online.help>", subj: "⚠️ Подозрительный перевод 38 500 ₽", body: "Уважаемый клиент!\nМы заблокировали перевод 38 500 ₽. Если это были не вы, [[срочно подтвердите личность]] по ссылке и [[введите код из СМС]]:\n\n[[snegobank-online.help/verify]]\n\nИначе [[счёт будет заморожен]].",
-      why: ["Домен .help и лишнее слово в адресе — не настоящий сайт банка.", "Банк никогда не просит код из СМС: этим кодом у вас и украдут деньги.", "Страх («счёт заморозят») — классический приём.", "Правильно: закрыть письмо и позвонить по номеру с обратной стороны карты."]},
+      why: ["Домен .help и лишнее слово в адресе - не настоящий сайт банка.", "Банк никогда не просит код из СМС: этим кодом у вас и украдут деньги.", "Страх («счёт заморозят») - классический приём.", "Правильно: закрыть письмо и позвонить по номеру с обратной стороны карты."]},
     en: {from: "SnowBank Security <security@snowbank-online.help>", subj: "⚠️ Suspicious transfer of $420", body: "Dear customer,\nWe blocked a transfer of $420. If it wasn't you, [[verify your identity urgently]] and [[enter the SMS code]]:\n\n[[snowbank-online.help/verify]]\n\nOtherwise [[your account will be frozen]].",
       why: ["A .help domain with an extra word is not the bank's site.", "Banks never ask for SMS codes: that code is how money gets stolen.", "Fear (\"account frozen\") is a classic trick.", "Right move: close it and call the number on the back of your card."]}
   }],
   [false, {
-    ru: {from: "Анна Петрова <a.petrova@vasha-kompaniya.ru>", subj: "Корпоратив 26.12 — кто идёт?", body: "Коллеги, привет!\nСобираемся 26.12 в 19:00 в кафе на первом этаже нашего офиса. Отметьтесь, пожалуйста, в общей таблице в рабочем чате до пятницы, чтобы заказать столы.\n\nАня, отдел кадров",
+    ru: {from: "Анна Петрова <a.petrova@vasha-kompaniya.ru>", subj: "Корпоратив 26.12 - кто идёт?", body: "Коллеги, привет!\nСобираемся 26.12 в 19:00 в кафе на первом этаже нашего офиса. Отметьтесь, пожалуйста, в общей таблице в рабочем чате до пятницы, чтобы заказать столы.\n\nАня, отдел кадров",
       why: ["Адрес на домене вашей компании, человек знакомый.", "Никаких ссылок, вложений и денег.", "Просьба обычная и проверяемая: таблица в рабочем чате, который вы и так знаете."]},
-    en: {from: "Anna Peters <a.peters@your-company.example>", subj: "Holiday party on Dec 26 — who's in?", body: "Hi all!\nWe're meeting on Dec 26 at 7 pm in the café on our office's ground floor. Please add your name to the shared sheet in our work chat by Friday so we can book tables.\n\nAnna, HR",
+    en: {from: "Anna Peters <a.peters@your-company.example>", subj: "Holiday party on Dec 26 - who's in?", body: "Hi all!\nWe're meeting on Dec 26 at 7 pm in the café on our office's ground floor. Please add your name to the shared sheet in our work chat by Friday so we can book tables.\n\nAnna, HR",
       why: ["The address is on your company domain and you know her.", "No links, attachments or money.", "The request is ordinary and checkable in the chat you already use."]}
   }],
   [true, {
-    ru: {from: "Новогодний розыгрыш <prize@novogodniy-podarok.top>", subj: "🎁 Поздравляем! Вы выиграли смартфон", body: "Вы стали 1 000 000‑м посетителем!\n[[Чтобы забрать приз, оплатите только доставку — 299 ₽]].\n[[Предложение действует 15 минут]].\n\nЗабрать подарок: [[novogodniy-podarok.top/win]]",
-      why: ["Вы ни в чём не участвовали, а приз уже ваш.", "«Оплатите только доставку» — способ получить данные карты.", "Таймер на 15 минут давит.", "Домен .top и никакого известного организатора."]},
-    en: {from: "Holiday Giveaway <prize@holiday-gift.top>", subj: "🎁 Congratulations! You won a smartphone", body: "You are our 1,000,000th visitor!\n[[To claim it, just pay shipping — $4.99]].\n[[Offer expires in 15 minutes]].\n\nClaim now: [[holiday-gift.top/win]]",
+    ru: {from: "Новогодний розыгрыш <prize@novogodniy-podarok.top>", subj: "🎁 Поздравляем! Вы выиграли смартфон", body: "Вы стали 1 000 000‑м посетителем!\n[[Чтобы забрать приз, оплатите только доставку - 299 ₽]].\n[[Предложение действует 15 минут]].\n\nЗабрать подарок: [[novogodniy-podarok.top/win]]",
+      why: ["Вы ни в чём не участвовали, а приз уже ваш.", "«Оплатите только доставку» - способ получить данные карты.", "Таймер на 15 минут давит.", "Домен .top и никакого известного организатора."]},
+    en: {from: "Holiday Giveaway <prize@holiday-gift.top>", subj: "🎁 Congratulations! You won a smartphone", body: "You are our 1,000,000th visitor!\n[[To claim it, just pay shipping - $4.99]].\n[[Offer expires in 15 minutes]].\n\nClaim now: [[holiday-gift.top/win]]",
       why: ["You never entered, yet you \"won\".", "\"Just pay shipping\" is a card-harvesting trick.", "A 15-minute timer is pressure.", "A .top domain and no known organiser."]}
   }],
   [true, {
     ru: {from: "Игорь Сергеевич (директор) <director_igor.s@gmail.com>", subj: "Срочно, нужна помощь", body: "Ты на месте? Я на совещании, не могу говорить.\nНужно [[срочно купить 5 подарочных карт по 5 000 ₽]] для партнёров и [[прислать мне коды]]. [[Никому пока не говори]], это сюрприз. Деньги верну сегодня.",
-      why: ["Начальник пишет с личной почты, а не с рабочей.", "Подарочные карты и коды — любимый способ мошенников: деньги не вернуть.", "«Никому не говори» нужно, чтобы вы не проверили.", "Правильно: позвонить начальнику по известному номеру."]},
+      why: ["Начальник пишет с личной почты, а не с рабочей.", "Подарочные карты и коды - любимый способ мошенников: деньги не вернуть.", "«Никому не говори» нужно, чтобы вы не проверили.", "Правильно: позвонить начальнику по известному номеру."]},
     en: {from: "Mike (CEO) <ceo_mike.r@gmail.com>", subj: "Urgent, need a favour", body: "Are you at your desk? I'm in a meeting and can't talk.\nI need you to [[buy 5 gift cards at $100 each]] for partners and [[send me the codes]]. [[Keep it quiet for now]], it's a surprise. I'll pay you back today.",
       why: ["The boss writes from a personal Gmail, not work e-mail.", "Gift cards and codes are a scammer favourite: money is gone for good.", "\"Keep it quiet\" stops you from checking.", "Right move: call your boss on a known number."]}
   }],
@@ -134,7 +134,7 @@ const MAILS = [
   [true, {
     ru: {from: "Налоговая служба <uvedomlenie@nalog-gov.ru.com>", subj: "Требование об уплате задолженности", body: "У вас обнаружена [[задолженность 12 380 ₽]]. Акт сверки во вложении. [[При неуплате до 31.12 будет наложен арест на счета]].",
       att: "[[Акт_сверки_декабрь.pdf.exe]]",
-      why: ["Адрес заканчивается на .ru.com — это не государственный домен.", "Вложение .pdf.exe — программа, которая притворяется документом.", "Угроза ареста и новогодний срок — давление.", "Настоящие уведомления смотрите в личном кабинете налоговой, зайдя туда самостоятельно."]},
+      why: ["Адрес заканчивается на .ru.com - это не государственный домен.", "Вложение .pdf.exe - программа, которая притворяется документом.", "Угроза ареста и новогодний срок - давление.", "Настоящие уведомления смотрите в личном кабинете налоговой, зайдя туда самостоятельно."]},
     en: {from: "Tax Office <notice@tax-gov.us.com>", subj: "Notice of unpaid tax", body: "You have an [[outstanding balance of $356]]. Statement attached. [[If unpaid by Dec 31, your accounts will be frozen]].",
       att: "[[Statement_December.pdf.exe]]",
       why: ["The address ends in .us.com, not a government domain.", "A .pdf.exe attachment is a program pretending to be a document.", "Threats and a holiday deadline are pressure.", "Check real notices by logging in to the tax site yourself."]}

@@ -117,7 +117,7 @@ const TOTAL = 15; // 10 regular + 5 hard
 const T = {
   ru: {
     newTitle: "Командная тренировка по безопасности",
-    newText: "15 рабочих ситуаций: письма, сообщения, звонки, уведомления. Последние 5 — сложный уровень. Пройдите сами, отправьте ссылку коллегам и посмотрите, где у команды слабое место.",
+    newText: "15 рабочих ситуаций: письма, сообщения, звонки, уведомления. Последние 5 - сложный уровень. Пройдите сами, отправьте ссылку коллегам и посмотрите, где у команды слабое место.",
     chips: ["⏱ 5 минут", "🔥 5 сложных", "👥 до 10 человек", "🔒 без регистрации и сервера"],
     joinTitle: t => `Команда «${t}» зовёт вас на тренировку`,
     joinText: (n, best) => `Уже прошли: ${n}. Лучший результат: ${best}`,
@@ -257,7 +257,7 @@ function renderStart() {
     <section class="card hero pop">
       <div class="stage cover"><img src="img/cover.webp" width="960" height="640" alt=""></div>
       <h2>${joining ? esc(t.joinTitle(board.team)) : t.newTitle}</h2>
-      <p class="muted">${joining ? esc(t.joinText(board.p.length, `${best.n} — ${scoreOf(best)}/${TOTAL}`)) + " · " + esc(pack().name[lang]) : t.newText}</p>
+      <p class="muted">${joining ? esc(t.joinText(board.p.length, `${best.n} - ${scoreOf(best)}/${TOTAL}`)) + " · " + esc(pack().name[lang]) : t.newText}</p>
       <div class="chips">${t.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
       ${joining ? "" : `
         <label for="team">${t.team}</label><input id="team" maxlength="24" placeholder="${t.teamPh}" autocomplete="off">
@@ -407,7 +407,7 @@ function renderStats() {
   const t = T[lang], list = teamList(), rows = reportRows(list);
   const ns = list.filter(p => p.r === "s").length, nb = list.length - ns;
   const avg = list.length ? Math.round(list.reduce((a, p) => a + scoreOf(p) * 100 / TOTAL, 0) / list.length) : 0;
-  const pc = x => x.n ? `${Math.round(x.ok * 100 / x.n)}%` : "—";
+  const pc = x => x.n ? `${Math.round(x.ok * 100 / x.n)}%` : "-";
   const bar = v => `<span class="sbar"><i style="width:${v}%;background:${v < 50 ? "var(--ruby)" : v < 80 ? "var(--warn)" : "var(--ok)"}"></i></span>`;
   app.innerHTML = `
     <button class="btn ghost" id="back" style="margin-top:0;width:auto;display:inline-block;padding:8px 14px">${t.back}</button>

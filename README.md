@@ -1,4 +1,6 @@
-# 🧰 Kira's toolbox
+<p align="center"><img src="assets/axiom-rite.svg" width="100%" alt="AXIOM RITE / Kira’s Toolbox"></p>
+
+# Kira's toolbox
 
 **RU.** Маленькие полезные инструменты от Киры · Data Diver: каждый закрывает одну конкретную дыру в приватности. Открытый код, лицензия MIT. Без сторонних библиотек, без телеметрии, ничего не отправляют, кроме того, что прямо написано в README инструмента.
 
@@ -27,3 +29,7 @@
 Telegram (RU): [t.me/datadiver_ru](https://t.me/datadiver_ru) · LinkedIn (EN): [datadiverru](https://www.linkedin.com/in/datadiverru/) · Instagram (EN): [@datadiver_ru](https://www.instagram.com/datadiver_ru/)
 
 Нашли ошибку? Откройте issue. / Found a bug? Open an issue.
+
+---
+
+<p align="center"><a href="https://github.com/FpvPrince">ISHARADJA</a> &nbsp; / &nbsp; <a href="https://datadiver-ru.github.io/">AXIOM RITE</a> &nbsp; / &nbsp; <a href="mailto:isharadja69@gmail.com">isharadja69@gmail.com</a></p>
